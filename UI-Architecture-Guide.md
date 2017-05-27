@@ -8,7 +8,7 @@
 * PatternFly 4 (Bootstrap 3)
 * NPM
 
-_NOTE: The technologies listed without version number intentionally, assume they are latest or ready to be upgraded to the latest._
+_NOTE: The technologies listed without version number are intentionally, assume they are latest or ready to be upgraded to the latest._
 
 ### Angular
 The use of [Angular](https://angular.io/) follows the style and structure of the Angular tutorial
