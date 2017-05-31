@@ -1,3 +1,5 @@
+> NOTE: This document is a work in progress
+
 # UI Architecture Guide
 ## Technology stack:
 * Angular
