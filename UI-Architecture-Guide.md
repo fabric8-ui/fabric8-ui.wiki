@@ -19,10 +19,33 @@ The use of [Angular](https://angular.io/) follows the style and structure of the
 [TypeScript](https://www.typescriptlang.org/) is the default language for Angular
 
 ### HTML
-[HTML](https://www.w3schools.com/html/) is core to web development
+fabric8-ui follows the code guidelines as laid out on [http://codeguide.co](http://codeguide.co).
+
+#### HTML Callouts
+- all of the HTML files are written into their respective component directories, per Angular spec. Each HTML file is written to be inserted into the main `<body>` element.
 
 ### LESS
-The choice of [LESS](http://lesscss.org/) is to align with PatternFly
+The choice of [LESS](http://lesscss.org/) is to align with PatternFly.
+
+- all of the CSS is written in LESS and processed by [webpack](https://webpack.js.org). Each component has it's own LESS file (per Angular guidelines) and references `_base.less` from the `assets/stylesheets` directory using the `@import (reference):` model.
+- the shared LESS files are broken down as follows:
+~~~~  
+  /assets
+    /stylesheets
+      _base.less
+      _icons.less
+      fabric8-ui-global-overrides.less
+      /shared
+        _custom-components.less
+        _custom-mixins.less
+        _custom-variables.less
+        _layout-variables.less
+        _overrides.less
+        _custom-components.less
+        _utilities.less
+        main.less
+~~~~
+- `main.less` imports `patternfly.min.css` and `patternfly-additions.min.css` as direct CSS files, as the `patternfly.less` files are referenced (but not included in the build) through the component files.
 
 ### PatternFly
 [PatternFly](https://www.patternfly.org/) provides common and approved styles and widgets
@@ -37,4 +60,3 @@ The choice of [LESS](http://lesscss.org/) is to align with PatternFly
 [Gulp](http://gulpjs.com/0) is used to copy files and transpile some files
 
 ## Bundle and Build
-
