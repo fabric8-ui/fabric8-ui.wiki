@@ -7,7 +7,7 @@
 * HTML
 * LESS
 * Webpack
-* PatternFly 4 (Bootstrap 3)
+* PatternFly 3 (Bootstrap 3)
 * NPM
 
 _NOTE: The technologies listed without version number are intentionally, assume they are latest or ready to be upgraded to the latest._
