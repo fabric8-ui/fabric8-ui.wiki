@@ -27,7 +27,7 @@ fabric8-ui follows the code guidelines as laid out on [http://codeguide.co](http
 ### LESS
 The choice of [LESS](http://lesscss.org/) is to align with PatternFly.
 
-- all of the CSS is written in LESS and processed by [webpack](https://webpack.js.org). Each component has it's own LESS file (per Angular guidelines) and references `_base.less` from the `assets/stylesheets` directory using the `@import (reference):` model.
+- all of the CSS is written in LESS and processed using a combination of [webpack](https://webpack.js.org) and [gulp](http://gulpjs.com). Each component has it's own LESS file (per Angular guidelines) and references `_base.less` from the `assets/stylesheets` directory using the `@import (reference):` model.
 - the shared LESS files are broken down as follows:
 ~~~~  
   /assets
