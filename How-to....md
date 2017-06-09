@@ -1,0 +1,87 @@
+Here is a list on recipes on how to do simple task when developing on fabric8-ui.
+I strongly recommend you read the [README](https://github.com/fabric8io/fabric8-ui/blob/master/README.md) first.
+
+## How to for fabric8-ui (dependent module)
+
+### How to test a local change in planner end to end?
+
+1/ Point to local env in fabric8-ui: 
+```
+export FABRIC8_WIT_API_URL="http://localhost:8080/api/"
+export FABRIC8_REALM="fabric8-test"
+```
+
+2/ In almighty-go, go to your PR branch
+```
+cd ~/workspace/go/src/github.com/almighty/almighty-core
+git checkout MY_BRANCH
+```
+(optionally) flush the DB
+```
+make dev
+```
+
+3/ in fabric8-ui
+```
+cd ~/workspace/fabric8-ui
+npm i
+```
+Note: both fabric8-ui and fabric8-planner should be placed in sibling folders
+
+4/ in fabric8-planner
+```
+cd ~/workspace/fabric8-planner
+npm i
+scripts/run-planner.sh -r
+```
+the script will do for you:
+* create a folder `dist-watcher` 
+* link it to fabric8-ui)
+* go to fabric8-ui and  run `npm start`
+
+### How to work on dependent module from fabric8-ui 
+* use npm link
+```
+cd ~/projects/dependency 
+npm link                 
+cd ~/projects/myproject
+npm link dependency             # links to your local dependency
+```
+* to unlink
+```
+npm unlink dependency
+npm install
+```
+
+* find if still some linked module
+```
+find node_modules -maxdepth 1 -type l -ls
+```
+
+## How to for [almighty-core](https://github.com/almighty/almighty-core) backend
+
+### How to reinit DB on almighty-core
+```
+docker rm -f almightycore_db_1 && docker-compose up -d db
+make dev
+```
+### How to access Almighty DB
+* Method1: if you have psql locally installed:
+```
+psql -h 127.0.0.1 -d postgres -U postgres -W 
+```
+* Method2: running psql within docker
+```
+docker exec -it almightycore_db_1 bash -c psql
+```
+
+### How to run one unit test
+```
+ALMIGHTY_RESOURCE_DATABASE=1 ALMIGHTY_DEVELOPER_MODE_ENABLED=true  go test github.com/almighty/almighty-core/controller -v -run TestSuiteWorkItemLink -testify.m TestCreateAndDeleteWorkItemLinkOK
+```
+will run all test suite starting with `TestSuiteWorkItemLink` and within those, all the tests starting with `TestCreateAndDeleteWorkItemLinkOK`
+
+### How to re-generate design
+```
+make clean-generated && make generate
+```
