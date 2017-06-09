@@ -1,7 +1,7 @@
 Here is a list on recipes on how to do simple task when developing on fabric8-ui.
 I strongly recommend you read the [README](https://github.com/fabric8io/fabric8-ui/blob/master/README.md) first.
 
-## How to for fabric8-ui (dependent module)
+# How to for fabric8-ui (dependent module)
 
 ### How to test a local change in planner end to end?
 
@@ -58,7 +58,7 @@ npm install
 find node_modules -maxdepth 1 -type l -ls
 ```
 
-## How to for [almighty-core](https://github.com/almighty/almighty-core) backend
+# How to for [almighty-core](https://github.com/almighty/almighty-core) backend
 
 ### How to reinit DB on almighty-core
 ```
@@ -84,4 +84,13 @@ will run all test suite starting with `TestSuiteWorkItemLink` and within those, 
 ### How to re-generate design
 ```
 make clean-generated && make generate
+```
+### How to draw a diagram of the DB
+* `brew install graphviz`
+* `brew install postgres`
+* Download https://jdbc.postgresql.org/download/postgresql-42.1.1.jar
+* Download https://sourceforge.net/projects/schemaspy/files/schemaspy/SchemaSpy%205.0.0/schemaSpy_5.0.0.jar/download?use_mirror=kent&r=https%3A%2F%2Fsourceforge.net%2Fprojects%2Fschemaspy%2Ffiles%2Fschemaspy%2F&use_mirror=kent 
+* Copy both jar in current directory
+```
+ java -jar schemaSpy_5.0.0.jar -t pgsql -db postgres -host 127.0.0.1 -u postgres -p mysecretpassword -o ./schemaspy -dp postgresql-42.1.1.jar -s public -noads
 ```
