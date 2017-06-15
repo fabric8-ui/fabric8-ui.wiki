@@ -36,20 +36,22 @@ The fabric8 project relies heavily on issue labels as a way to communicate statu
 | `status/merge-ready` | All reviews have been finalized. The PR can be merged into master if merges are being accepted according to sprint or milestone plan.
 ||
 | **Roadmap labels**| _________________________________________________________________________ |
-| `roadmap/this-QTR` | A large scale feature or bug fix that is scheduled to be addressed in the current quarter.
-| `roadmap/next-QTR` | A large scale feature or bug fix that is scheduled to be addressed in the next quarter.
+| `roadmap/this-RT` | A large scale feature or bug fix that is scheduled to be addressed in the current release train.
+| `roadmap/next-RT` | A large scale feature or bug fix that is scheduled to be addressed in the next release train.
 ||
 | **Sprint labels**| _________________________________________________________________________ |
 | `sprint/current-sprint` | Issue is being worked in the current sprint.
 | `sprint/next-sprint` | Issue is planned to be worked in the next sprint.
 ||
 | **Team Assignments**| _________________________________________________________________________ |
-| `team/ide` | Issue to be taken by the IDE team.
-| `team/enterprise` | Issue to be taken by the enterprise features team.
-| `team/plugin` | Issue to be taken by the plugin development team.
-| `team/production` | Issue to be taken by the production readiness team.
-| `team/platform` | Issue to be taken by the platform team.
-| `team/pm` | Issue to be taken by the product management team.
+| `area/analytics` | Issue related to analytics.
+| `area/app-wizard` | Issue related to the app-wizard.
+| `area/auth` | Issue related to auth and login.
+| `area/dashboard` | Issue related to dashboards.
+| `area/extensibility` | Issue related to extensibility.
+| `area/navigation` | Issue related to the navigation.
+| `area/pipelines` | Issue related to pipelines.
+| `area/planner` | Issue related to the planner.
 | **Pull Request Target**| _________________________________________________________________________ |
 | `target/branch` | Indicates that a PR will be merged into a branch other than master. When merging to master branch `target/` label should not be used as it is an assume default target for most PRs.
 
