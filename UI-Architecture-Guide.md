@@ -19,7 +19,7 @@ The use of [Angular](https://angular.io/) follows the style and structure of the
 [TypeScript](https://www.typescriptlang.org/) is the default language for Angular
 
 ### HTML
-fabric8-ui follows the code guidelines as laid out on [http://codeguide.co](http://codeguide.co).
+fabric8-ui follows the fabric8 code guidelines as laid out on [code-guidelines.md](https://github.com/fabric8io/fabric8-ux/blob/master/code-guidelines.md).
 
 #### HTML Callouts
 - all of the HTML files are written into their respective component directories, per Angular spec. Each HTML file is written to be inserted into the main `<body>` element.
