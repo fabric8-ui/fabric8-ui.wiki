@@ -1,7 +1,37 @@
 Here is a list on recipes on how to do simple task when developing on fabric8-ui.
 I strongly recommend you read the [README](https://github.com/fabric8io/fabric8-ui/blob/master/README.md) first.
 
-# How to for fabric8-ui (dependent module)
+# How to (for fabric8-ui)
+
+### How to run local UI with PROD forge
+Forge backend only work with PROD. don't try it on prod-preview
+
+* For the UI:
+```
+git clone git@github.com:fabric8-ui/fabric8-ui.git
+npm install
+source environments/openshift-prod-cluster.sh
+```
+
+### How to run local UI with local forge
+	
+* For the UI:
+```
+git clone git@github.com:fabric8-ui/fabric8-ui.git
+npm install
+source environments/openshift-prod-cluster.sh
+export FABRIC8_FORGE_API_URL=http://localhost:8080
+```
+* Forge backend
+```
+git clone git@github.com:fabric8io/generator-backend.git
+cd generator-backend
+export OPENSHIFT_API_URL=https://api.starter-us-east-2.openshift.com:443
+export KEYCLOAK_SAAS_URL=https://sso.openshift.io/
+mvn install
+```
+
+then go to: http://localhost:3000/
 
 ### How to test a local change in planner end to end?
 
@@ -60,7 +90,7 @@ find node_modules -maxdepth 1 -type l -ls
 
 # How to for [almighty-core](https://github.com/almighty/almighty-core) backend
 
-### How to reinit DB on almighty-core
+### How to reinit DB on fabric8-wit
 ```
 docker rm -f almightycore_db_1 && docker-compose up -d db
 make dev
