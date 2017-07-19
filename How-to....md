@@ -88,7 +88,7 @@ npm install
 find node_modules -maxdepth 1 -type l -ls
 ```
 
-# How to for [almighty-core](https://github.com/almighty/almighty-core) backend
+# How to for [fabric8-wit](https://github.com/fabric8-services/fabric8-wit) backend
 
 ### How to reinit DB on fabric8-wit
 ```
