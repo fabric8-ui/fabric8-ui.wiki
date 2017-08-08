@@ -29,9 +29,12 @@ cd generator-backend
 export OPENSHIFT_API_URL=https://api.starter-us-east-2.openshift.com:443
 export KEYCLOAK_SAAS_URL=https://sso.openshift.io/
 mvn install
+./run.sh
 ```
-
 then go to: http://localhost:3000/
+
+> NOTE: * If you want to build the fabric8-generator add-on from snapshot use `mvn install -Pgenerator-snapshot`
+> * If you want to debug replace `./run.sh` by `./debug.sh` and use remote debug on your IDE.
 
 ### How to test a local change in planner end to end?
 
