@@ -27,25 +27,29 @@ fabric8-ui follows the fabric8 code guidelines as laid out on [code-guidelines.m
 ### LESS
 The choice of [LESS](http://lesscss.org/) is to align with PatternFly.
 
-- all of the CSS is written in LESS and processed using a combination of [webpack](https://webpack.js.org) and [gulp](http://gulpjs.com). Each component has it's own LESS file (per Angular guidelines) and references `_base.less` from the `assets/stylesheets` directory using the `@import (reference):` model.
+- all of the CSS is written in LESS and processed using a combination of [webpack](https://webpack.js.org) and [gulp](http://gulpjs.com). Each component has it's own LESS file (per Angular guidelines) and references `osio.less` from the `assets/stylesheets` directory using the `@import (reference):` model.
 - the shared LESS files are broken down as follows:
 ~~~~  
   /assets
     /stylesheets
-      _base.less
-      _icons.less
       fabric8-ui-global-overrides.less
       /shared
-        _custom-components.less
-        _custom-mixins.less
-        _custom-variables.less
-        _layout-variables.less
+        _animations.less
+        _backgrounds.less
+        _cards.less
+        _experimenta.less
+        _forms.less
+        _formulas.less
+        _icons.less
+        _layout.less
+        _mixins.less
         _overrides.less
-        _custom-components.less
+        _typography.less
         _utilities.less
-        main.less
+        _variables.less
+        osio.less
 ~~~~
-- `main.less` imports `patternfly.min.css` and `patternfly-additions.min.css` as direct CSS files, as the `patternfly.less` files are referenced (but not included in the build) through the component files.
+- `osio.less` imports `patternfly.less` as a reference, with each .less file preceded with an underscore imported according to their priority.
 
 ### PatternFly
 [PatternFly](https://www.patternfly.org/) provides common and approved styles and widgets
