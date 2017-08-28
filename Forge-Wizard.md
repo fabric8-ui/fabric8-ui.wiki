@@ -6,7 +6,10 @@ Forge backend runs a JVM container for generating boosters. Within this containe
 Add-on can be reused. For example, the [fabric8-generator-addon]() reuses part of the [launchpas-add](). Both addons use the BoosterCatalogServiceFactory to define which templates apps are available.
 
 ## Class Diagram
-![](https://www.dropbox.com/scl/fi/wunnecvt4td66rvs04ful/space-wizard-a.svg?dl=0&oref=wn&r=AAYYPLQnyGzUZHQCX3kW6ew818ISzYsiNNPwGW91e5P7btjPRt1G_FG0mtmWTFhifg9RNcFZtoFEO2TYrxG98HGKv2Cyy0IDqisk8uqqG5E7eDC_EEaJu7pEFWCMPsClQYEw4XnTdLqimZrP0RHaegvQnTClb1rIBuELKPM7WF7c-w&sm=1)
+This is what the class diagram (thanks Mitch) looks like
+![](https://www.dropbox.com/s/g1novzgpt4bcuty/Screenshot%202017-08-28%2016.48.27.png?dl=0)
+
+For more details, see [SVG version](https://www.dropbox.com/scl/fi/wunnecvt4td66rvs04ful/space-wizard-a.svg?dl=0&oref=wn&r=AAYYPLQnyGzUZHQCX3kW6ew818ISzYsiNNPwGW91e5P7btjPRt1G_FG0mtmWTFhifg9RNcFZtoFEO2TYrxG98HGKv2Cyy0IDqisk8uqqG5E7eDC_EEaJu7pEFWCMPsClQYEw4XnTdLqimZrP0RHaegvQnTClb1rIBuELKPM7WF7c-w&sm=1).
 
 ## How does it work at runtime?
 but i think the idea is to have a generic forge UI. it's a discussion that keeps comings (Aslask brought the topic several time). Forge is a well suited CLI tools but not best fit for web
