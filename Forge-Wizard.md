@@ -6,31 +6,26 @@ Forge backend runs a JVM container for generating boosters. Within this containe
 Add-on can be reused. For example, the [fabric8-generator-addon]() reuses part of the [launchpas-add](). Both addons use the BoosterCatalogServiceFactory to define which templates apps are available.
 
 ## Class Diagram
-This is what the class diagram (thanks Mitch) looks like
-![](https://www.dropbox.com/s/g1novzgpt4bcuty/Screenshot%202017-08-28%2016.48.27.png?dl=0)
-
-For more details, see [SVG version](https://www.dropbox.com/scl/fi/wunnecvt4td66rvs04ful/space-wizard-a.svg?dl=0&oref=wn&r=AAYYPLQnyGzUZHQCX3kW6ew818ISzYsiNNPwGW91e5P7btjPRt1G_FG0mtmWTFhifg9RNcFZtoFEO2TYrxG98HGKv2Cyy0IDqisk8uqqG5E7eDC_EEaJu7pEFWCMPsClQYEw4XnTdLqimZrP0RHaegvQnTClb1rIBuELKPM7WF7c-w&sm=1).
+This is what the class diagram (thanks Mitch) looks like: see [SVG version](https://www.dropbox.com/scl/fi/wunnecvt4td66rvs04ful/space-wizard-a.svg?dl=0&oref=wn&r=AAYYPLQnyGzUZHQCX3kW6ew818ISzYsiNNPwGW91e5P7btjPRt1G_FG0mtmWTFhifg9RNcFZtoFEO2TYrxG98HGKv2Cyy0IDqisk8uqqG5E7eDC_EEaJu7pEFWCMPsClQYEw4XnTdLqimZrP0RHaegvQnTClb1rIBuELKPM7WF7c-w&sm=1).
 
 ## How does it work at runtime?
-but i think the idea is to have a generic forge UI. it's a discussion that keeps comings (Aslask brought the topic several time). Forge is a well suited CLI tools but not best fit for web
-so basically all forge UI is defined in the add-on
-there is Java annotation like @UISingleSelection on each step's field
-All field are dynamic in forge
-a forge addon is a client front end, where you specify your config
+The idea of the App Wizard is to have a generic Forge UI. 
+In theory you could change the Forge API without needed to change the generic UI. In practice though, it is very often needed to scrub some values returned by the backend to format them differently to the UI.
 
-the steps are confirued on the add-on
-configured
-let me show you the addon-config
-so this is step1 of import wizard:
-https://github.com/fabric8io/fabric8-generator/blob/master/src/main/java/io/fabric8/forge/generator/github/GithubImportPickOrganisationStep.java#L42
-we have one input field, select box
-this is step2:
-https://github.com/fabric8io/fabric8-generator/blob/master/src/main/java/io/fabric8/forge/generator/github/GithubImportPickRepositoriesStep.java#L46
-one input filed of type multi-select
-the steps are confugured here:
+Forge is a well suited CLI tools, it also comes with a front end version. Each step of the wizard and each input of those steps are defined in the server side add-on.
+(We might in the future refactor that implementation to offer a more hybrid version ie: more validation client side, one REST endpoint to provide a server side `validate` with an `execute`).
 
-https://github.com/fabric8io/fabric8-generator/blob/91a82e9a28185a44cbdf42de1082dbacda0704ce/src/main/java/io/fabric8/forge/generator/git/ImportGit.java#L40-L44
+All forge UI (validation and next step) are defined in the add-on. There is Java annotation like @UISingleSelection on each step's field. All field are dynamic in forge. A forge addon is a client front end, where you specify your config.
 
-each step uses a command pattern
-with 2 methods: validate and execute
-execute return a result
+For example, in the [step1 of import wizard](https://github.com/fabric8io/fabric8-generator/blob/master/src/main/java/io/fabric8/forge/generator/github/GithubImportPickOrganisationStep.java#L42)
+we have one input field, select box.
+
+In [step2](https://github.com/fabric8io/fabric8-generator/blob/master/src/main/java/io/fabric8/forge/generator/github/GithubImportPickRepositoriesStep.java#L46)
+one input field of type multi-select.
+
+The steps are configured [here](https://github.com/fabric8io/fabric8-generator/blob/91a82e9a28185a44cbdf42de1082dbacda0704ce/src/main/java/io/fabric8/forge/generator/git/ImportGit.java#L40-L44)
+
+Each step uses a command pattern with 2/3 methods: `validate`, `next` and `execute`.
+
+## Where does it find booster?
+TODO ask George/James
