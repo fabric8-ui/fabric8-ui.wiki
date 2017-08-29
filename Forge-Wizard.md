@@ -29,4 +29,9 @@ Each step uses a command pattern with 2/3 methods: `validate`, `next` and `execu
 
 ## Where does it find booster?
 BoosterCatalog is located in github: https://github.com/openshiftio/booster-catalog
-There is a entry point https://github.com/openshiftio/booster-catalog/blob/master/metadata.json to define mission/categories. for each of them you have a yml file to describe the booster and define where it is located. For example, for the RAST http mission, in the vert.x runtime: https://github.com/openshiftio/booster-catalog/blob/master/rest-http/vert.x/vertx-http-booster.yaml
+
+There is a entry point https://github.com/openshiftio/booster-catalog/blob/master/metadata.json to define mission/categories. 
+
+For each of them you have a yml file to describe the booster and define where it is located. 
+
+For example, for the RAST http mission, in the vert.x runtime: https://github.com/openshiftio/booster-catalog/blob/master/rest-http/vert.x/vertx-http-booster.yaml
