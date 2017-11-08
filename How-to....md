@@ -1,8 +1,6 @@
 Here is a list on recipes on how to do simple task when developing on fabric8-ui.
 I strongly recommend you read the [README](https://github.com/fabric8io/fabric8-ui/blob/master/README.md) first.
 
-# How to (for fabric8-ui)
-
 ### How to run local UI with PROD forge
 Forge backend only work with PROD. don't try it on prod-preview
 
@@ -92,7 +90,28 @@ npm install
 find node_modules -maxdepth 1 -type l -ls
 ```
 
-# How to for [fabric8-wit](https://github.com/fabric8-services/fabric8-wit) backend
+# How to run local fabric8-ui with local wit
+
+If you want to develop locally on `wit` backend and run a local `fabric8-ui`. you can still target pre-prod for `auth` service.
+
+* in `fabric8-services/fabric8-wit`:
+```
+make dev
+```
+
+> Note: For now `make dev` uses docker-compose. WIP to replace with minikube see [PR](https://github.com/fabric8io/fabric8-platform/blob/master/INSTALL.md#deploying-to-minikube)
+
+> Note: macOS user, make dev uses a different [docker-compose yml](https://github.com/fabric8-services/fabric8-wit/blob/master/docker-compose.macos.yml), using `make dev` should be transparent for you. Watch out for troubleshooting connection issue between with and auth db.
+
+* in `fabric8-ui/fabric8-ui` directory:
+
+```
+source environments/openshift-free-int-cluster.sh 
+export FABRIC8_SSO_API_URL=https://sso.prod-preview.openshift.io/
+export FABRIC8_WIT_API_URL=http://localhost:8080/api/
+export FABRIC8_REALM=fabric8-test
+npm start
+```
 
 ### How to reinit DB on fabric8-wit
 ```
