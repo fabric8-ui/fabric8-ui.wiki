@@ -72,6 +72,34 @@ the script will do for you:
 * go to fabric8-ui and  run `npm start`
 
 ### How to work on dependent module from fabric8-ui 
+
+#### Method1: Dist-watch in library + npm lin in fabric8-ui
+Most libraries like [ngx-login-client](), [ngx-forge](), [ngx-widgets]() uses similar gulps tasks combine with npm script. The build is quite homogenous across the different UI libraries.
+
+If you want to test the changes done in one module/lib into fabric8-ui:
+
+* in library (ngx-login-client for example):
+```
+> npm run watch:library
+...
+[15:27:11] Now run
+[15:27:11] 
+[15:27:11]     npm link /Users/corinne/workspace/ngx-login-client/dist-watch
+```
+This command should display the link command to use.
+
+* in fabric8-ui:
+```
+> npm link /your-path-to-ngx-login-client/dist-watch
+``` 
+
+Everytime a change is detected in ngx-login-client src folder, `dist-watch` folder is build, therefore a change in fabric8-ui which is in turn rebuilt.
+
+#### Method2: plain old npm link
+
+You can also use plain old symlink.
+Be cautious of TS transpilation
+
 * use npm link
 ```
 cd ~/projects/dependency 
@@ -90,7 +118,7 @@ npm install
 find node_modules -maxdepth 1 -type l -ls
 ```
 
-# How to run local fabric8-ui with local wit
+### How to run local fabric8-ui with local wit
 
 If you want to develop locally on `wit` backend and run a local `fabric8-ui`. you can still target pre-prod for `auth` service.
 
