@@ -96,7 +96,7 @@ find node_modules -maxdepth 1 -type l -ls
 
 ### How to reinit DB on fabric8-wit
 ```
-docker rm -f almightycore_db_1 && docker-compose up -d db
+docker rm -f fabric8wit_db_1 && docker-compose up -d db
 make dev
 ```
 ### How to access Almighty DB
@@ -106,7 +106,7 @@ psql -h 127.0.0.1 -d postgres -U postgres -W
 ```
 * Method2: running psql within docker
 ```
-docker exec -it almightycore_db_1 bash -c psql
+docker exec -it fabric8wit_db_1 bash -c psql
 ```
 
 ### How to run one unit test
@@ -118,13 +118,4 @@ will run all test suite starting with `TestSuiteWorkItemLink` and within those, 
 ### How to re-generate design
 ```
 make clean-generated && make generate
-```
-### How to draw a diagram of the DB
-* `brew install graphviz`
-* `brew install postgres`
-* Download https://jdbc.postgresql.org/download/postgresql-42.1.1.jar
-* Download https://sourceforge.net/projects/schemaspy/files/schemaspy/SchemaSpy%205.0.0/schemaSpy_5.0.0.jar/download?use_mirror=kent&r=https%3A%2F%2Fsourceforge.net%2Fprojects%2Fschemaspy%2Ffiles%2Fschemaspy%2F&use_mirror=kent 
-* Copy both jar in current directory
-```
- java -jar schemaSpy_5.0.0.jar -t pgsql -db postgres -host 127.0.0.1 -u postgres -p mysecretpassword -o ./schemaspy -dp postgresql-42.1.1.jar -s public -noads
 ```
