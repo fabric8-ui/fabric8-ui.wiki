@@ -8,7 +8,8 @@ Add-on can be reused. For example, the [fabric8-generator-addon](https://github.
 ## Application wizard and launchpad
 Atm, the backends are separate code base sharing the booster catalog. (OSiO uses a sub-set of booster catalog).
 There is an ongoing effort lead by Georges Gastaldi to merge the backends.
-The [launchpad-frontend](https://github.com/fabric8-launch/launchpad-frontend) and the [fabric8-ui wizard](https://github.com/fabric8-ui/fabric8-ui/blob/master/src/app/space/forge-wizard/) are also separate UI but share components in [ngx-forge](https://github.com/fabric8-launch/ngx-forge).
+
+For the UI, the [launchpad-frontend](https://github.com/fabric8-launch/launchpad-frontend) and the [fabric8-ui wizard](https://github.com/fabric8-ui/fabric8-ui/blob/master/src/app/space/forge-wizard/) are also separate UI but share components in [ngx-forge](https://github.com/fabric8-launch/ngx-forge).
 
 ## How does it work?
 
