@@ -28,7 +28,7 @@ For the UI, the [launchpad-frontend](https://github.com/fabric8-launch/launchpad
 
 For more information on launchpad, refer to the wiki and asciidoc in [this repo](https://github.com/fabric8-launch/appdev-documentation ).
 
-## How does it work?
+## How does Fabric8 App wizard work?
 
 Forge is a well suited CLI tools, it also comes with a front end version. Each step of the wizard and each input of those steps are defined in the server side add-on. 
 
