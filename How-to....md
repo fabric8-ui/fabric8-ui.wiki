@@ -136,8 +136,10 @@ make dev
 ```
 source environments/openshift-free-int-cluster.sh 
 export FABRIC8_SSO_API_URL=https://sso.prod-preview.openshift.io/
+export FABRIC8_AUTH_API_URL=http://localhost:8089/api/
 export FABRIC8_WIT_API_URL=http://localhost:8080/api/
 export FABRIC8_REALM=fabric8-test
+
 npm start
 ```
 
