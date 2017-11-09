@@ -11,6 +11,8 @@ There is an ongoing effort lead by Georges Gastaldi to merge the backends.
 
 For the UI, the [launchpad-frontend](https://github.com/fabric8-launch/launchpad-frontend) and the [fabric8-ui wizard](https://github.com/fabric8-ui/fabric8-ui/blob/master/src/app/space/forge-wizard/) are also separate UI but share components in [ngx-forge](https://github.com/fabric8-launch/ngx-forge).
 
+For more information on launchpad, refer to the wiki and asciidoc in [this repo](https://github.com/fabric8-launch/appdev-documentation ).
+
 ## How does it work?
 
 Forge is a well suited CLI tools, it also comes with a front end version. Each step of the wizard and each input of those steps are defined in the server side add-on. 
@@ -34,7 +36,7 @@ In practice though, for performance concerns, we embrace an hybrid implementatio
 - more validation client side, 
 - `next` REST endpoint to fetch server side
 
-## development environement
+## Development environment
 
 * to work on UI only
 Target a remote Forge, auth, Wit backends. See [how to run local ui with prod forge](https://github.com/fabric8-ui/fabric8-ui/wiki/How-to...#how-to-run-local-ui-with-prod-forge).
