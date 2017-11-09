@@ -6,9 +6,24 @@ Forge backend runs a JVM container for generating boosters. Within this containe
 Add-on can be reused. For example, the [fabric8-generator-addon](https://github.com/fabric8io/fabric8-generator) reuses part of the [launchpas-add](https://github.com/fabric8-launch/launchpad-addon). Both addons use the BoosterCatalogServiceFactory to define which templates apps are available.
 
 ## Application wizard and launchpad
+
+### Backends
+
 Atm, the backends are separate code base sharing the booster catalog. (OSiO uses a sub-set of booster catalog).
 There is an ongoing effort lead by Georges Gastaldi to merge the backends.
 
+Fabric8-ui uses:
+* [generator-backend](https://github.com/fabric8io/generator-backend) a swarm based REST backend (initially forked from [launchpad-backend](https://github.com/fabric8-launch/launchpad-backend) ).
+* [fabric8-generator](https://github.com/fabric8io/fabric8-generator) a Forge addon used by generator-backend. this is where the wizard flow: import repository and quickstart are defined.
+
+Launchpad-frontend uses:
+* [launchpad-backend](https://github.com/fabric8-launch/launchpad-backend) a swarm based REST backend.
+* [launchpad-addon](https://github.com/fabric8-launch/launchpad-addon)
+* [launchpad-missioncontrol](https://github.com/fabric8-launch/launchpad-missioncontrol)
+See documentation on [launchpad install](https://docs.google.com/document/d/1ajbaW1hTxq_cbx1PRuROA3InRI_6dJS97u5HRksMUSQ/edit#
+).
+
+### UI
 For the UI, the [launchpad-frontend](https://github.com/fabric8-launch/launchpad-frontend) and the [fabric8-ui wizard](https://github.com/fabric8-ui/fabric8-ui/blob/master/src/app/space/forge-wizard/) are also separate UI but share components in [ngx-forge](https://github.com/fabric8-launch/ngx-forge).
 
 For more information on launchpad, refer to the wiki and asciidoc in [this repo](https://github.com/fabric8-launch/appdev-documentation ).
