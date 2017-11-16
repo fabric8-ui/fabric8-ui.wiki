@@ -19,6 +19,7 @@ git clone git@github.com:fabric8-ui/fabric8-ui.git
 npm install
 source environments/openshift-prod-cluster.sh
 export FABRIC8_FORGE_API_URL=http://localhost:8080
+npm start
 ```
 * Forge backend
 ```
