@@ -92,6 +92,7 @@ This command should display the link command to use.
 * in fabric8-ui:
 ```
 > npm link /your-path-to-ngx-login-client/dist-watch
+> npm start
 ``` 
 
 Everytime a change is detected in ngx-login-client src folder, `dist-watch` folder is build, therefore a change in fabric8-ui which is in turn rebuilt.
