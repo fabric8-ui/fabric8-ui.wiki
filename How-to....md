@@ -97,6 +97,21 @@ This command should display the link command to use.
 
 Everytime a change is detected in ngx-login-client src folder, `dist-watch` folder is build, therefore a change in fabric8-ui which is in turn rebuilt.
 
+* Debug
+As usual with Chrome devtools, search the `fabric8-ui` sources in `webpack://./src/` folder. For `ngx-widget` you'll find them in  `webpack://../ngx-forge/dist-watch`
+
+* To check linking:
+```
+> find node_modules -maxdepth 1 -type l -ls
+node_modules/ngx-forge -> ../../../../.nvm/versions/node/v8.3.0/lib/node_modules/ngx-forge
+```
+* To unlink:
+
+```
+> npm unlink /your-path-to-ngx-login-client/dist-watch
+```
+then, delete you node_modules and reinstall.
+
 #### Method2: plain old npm link
 
 You can also use plain old symlink.
@@ -144,8 +159,6 @@ export FABRIC8_REALM=fabric8-test
 
 npm start
 ```
-* Debug
-As usual with Chrome devtools, search the `fabric8-ui` sources in `webpack://./src/` folder. For `ngx-widget` you'll find them in  `webpack://../ngx-forge/dist-watch`
 
 ### How to reinit DB on fabric8-wit
 ```
