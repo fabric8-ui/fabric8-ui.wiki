@@ -144,12 +144,15 @@ export FABRIC8_REALM=fabric8-test
 
 npm start
 ```
+* Debug
+As usual with Chrome devtools, search the `fabric8-ui` sources in `webpack://./src/` folder. For `ngx-widget` you'll find them in  `webpack://../ngx-forge/dist-watch`
 
 ### How to reinit DB on fabric8-wit
 ```
 docker rm -f fabric8wit_db_1 && docker-compose up -d db
 make dev
 ```
+
 ### How to access Almighty DB
 * Method1: if you have psql locally installed:
 ```
