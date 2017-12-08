@@ -27,11 +27,12 @@ git clone git@github.com:fabric8io/generator-backend.git
 cd generator-backend
 export OPENSHIFT_API_URL=https://api.starter-us-east-2.openshift.com:443
 export KEYCLOAK_SAAS_URL=https://sso.openshift.io/
-export AUTH_URL=https://auth.prod-preview.openshift.io
+export AUTH_URL=https://auth.openshift.io
 mvn install
 ./run.sh
 ```
 then go to: http://localhost:3000/
+Those env variables target PROD.
 
 > NOTE: 
 > * If you want to build the fabric8-generator add-on from snapshot use `mvn install -Pgenerator-snapshot`
