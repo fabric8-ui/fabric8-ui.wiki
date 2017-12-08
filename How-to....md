@@ -28,11 +28,20 @@ cd generator-backend
 export OPENSHIFT_API_URL=https://api.starter-us-east-2.openshift.com:443
 export KEYCLOAK_SAAS_URL=https://sso.openshift.io/
 export AUTH_URL=https://auth.openshift.io
+export WIT_URL=https://api.openshift.io/
 mvn install
 ./run.sh
 ```
 then go to: http://localhost:3000/
-Those env variables target PROD.
+> NOTE: Those env variables target PROD. 
+
+To target prod-preview:
+```
+export WIT_URL=https://api.prod-preview.openshift.io
+export AUTH_URL=https://auth.prod-preview.openshift.io
+export KEYCLOAK_SAAS_URL=https://sso.prod-preview.openshift.io/
+export OPENSHIFT_API_URL=https://console.free-int.openshift.com:443
+```
 
 > NOTE: 
 > * If you want to build the fabric8-generator add-on from snapshot use `mvn install -Pgenerator-snapshot`
