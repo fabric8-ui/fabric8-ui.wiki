@@ -25,7 +25,7 @@ fabric8-ui follows the fabric8 code guidelines as laid out on [code-guidelines.m
 - all of the HTML files are written into their respective component directories, per Angular spec. Each HTML file is written to be inserted into the main `<body>` element.
 
 ### LESS
-The choice of [LESS](http://lesscss.org/) is to align with PatternFly.
+The choice of [LESS](http://lesscss.org/) is to align with PatternFly. Our LESS structure follows the code guidelines as laid out on [code-guidelines.md](https://github.com/fabric8io/fabric8-ux/blob/master/code-guidelines.md).
 
 - all of the CSS is written in LESS and processed using a combination of [webpack](https://webpack.js.org) and [gulp](http://gulpjs.com). Each component has it's own LESS file (per Angular guidelines) and references `osio.less` from the `assets/stylesheets` directory using the `@import (reference):` model. All `.less` files are checked against our Stylelint configuration - any errors will cause the build to fail.
 - the shared LESS files are broken down as follows:
