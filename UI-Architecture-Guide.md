@@ -37,13 +37,14 @@ The choice of [LESS](http://lesscss.org/) is to align with PatternFly. Our LESS 
         _animations.less
         _backgrounds.less
         _cards.less
-        _experimenta.less
+        _feature-flags.less
         _forms.less
         _formulas.less
         _icons.less
         _layout.less
         _mixins.less
         _overrides.less
+        _scrollbars.less
         _typography.less
         _utilities.less
         _variables.less
