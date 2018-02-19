@@ -3,7 +3,7 @@
 # UI Architecture Guide
 
 ## Overview:
-
+![UI Architecture](https://github.com/fabric8-ui/fabric8-ui/blob/master/design/ui-integration-arch3.png)
 
 ## Technology stack:
 * Angular
