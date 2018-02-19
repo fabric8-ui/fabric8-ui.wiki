@@ -1,6 +1,10 @@
 > NOTE: This document is a work in progress
 
 # UI Architecture Guide
+
+## Overview:
+
+
 ## Technology stack:
 * Angular
 * TypeScript
@@ -12,11 +16,28 @@
 
 _NOTE: The technologies listed without version numbers are intentional - assume they are the latest or ready to be upgraded to the latest._
 
+## UI Framework
+
 ### Angular
 The use of [Angular](https://angular.io/) follows the style and structure of the Angular tutorial
 
 ### TypeScript
 [TypeScript](https://www.typescriptlang.org/) is the default language for Angular
+
+## Bundle and Build
+The application we are building is complex and developed by multiple teams. As such we need a structure to build it that is used in commonality across the different components and teams. We use several tools to help us. 
+
+### NPM
+[NPM](https://www.npmjs.com/) provides the scripting for building and running the application
+
+### Webpack
+[Webpack](https://webpack.js.org/) is used for bundling the application primarily. 
+> At its core, webpack is a static module bundler for modern JavaScript applications. When webpack processes your application, it recursively builds a dependency graph that includes every module your application needs, then packages all of those modules into one or more bundles.
+
+
+
+### Gulp
+[Gulp](http://gulpjs.com/0) is used to copy files and transpile some files in the library components.
 
 ### HTML
 fabric8-ui follows the fabric8 code guidelines as laid out on [code-guidelines.md](https://github.com/fabric8-ui/fabric8-ux/blob/master/src/docs/guides/code-guidelines.md).
@@ -55,13 +76,3 @@ The choice of [LESS](http://lesscss.org/) is to align with PatternFly. Our LESS 
 ### PatternFly
 [PatternFly](https://www.patternfly.org/) provides common and approved styles and widgets
 
-### Webpack
-[Webpack](https://webpack.js.org/) is used for bundling the application
-
-### NPM
-[NPM](https://www.npmjs.com/) provides the scripting for building and running the application
-
-### Gulp
-[Gulp](http://gulpjs.com/0) is used to copy files and transpile some files
-
-## Bundle and Build
