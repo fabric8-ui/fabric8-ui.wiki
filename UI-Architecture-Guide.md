@@ -5,6 +5,26 @@
 ## Overview:
 ![UI Architecture](https://github.com/fabric8-ui/fabric8-ui/blob/master/design/ui-integration-arch3.png)
 
+### Components
+* UI Platform
+  * Navigation
+  * Dashboard (home/space)
+  * Spaces/Area
+  * Collaborators
+  * App Wizard (create/import)
+  * Codebases/Workspaces
+  * Pipelines
+  * Deployments
+* External 
+  * Planner
+  * Analytics Recommender 
+* Shared
+  * base
+  * fabric8-wit
+  * login-client
+  * widgets
+
+
 ## Technology stack:
 * Angular
 * TypeScript
