@@ -27,6 +27,7 @@ Search for `Sign out` in the admin console. You will be logged out of fabric8-to
 Which use case fits you?
 ### My feature is a module accessible by routing
 Take the new launchpad wizard as an example:
+* In admin ui, add your new feature with a `featureName` (here `AppLauncher`), associate a `enableByLevel` strategy, enter the `level` parameter (`internal`, `experimental`, `beta`, `released`).
 * [routing file](https://github.com/fabric8-ui/fabric8-ui/commit/b7a519c884829acc24b5c890608516e777d7e004#diff-959f71d9b4ce6d41e637aaf363c42a18): add `FeatureFlagResolver`(responsible to query the `fabric8-toggles-service`, also specify the name of your feature in `featureName`. Here `AppLauncher` should exactly match the feature name (ie: this is the external key between fabric8-ui and fabric8-toggles) defined in fabric8-toggles admin UI.
 ```
   {
@@ -43,3 +44,27 @@ Take the new launchpad wizard as an example:
 ```
 * [add your feature to the context](https://github.com/fabric8-ui/fabric8-ui/commit/b7a519c884829acc24b5c890608516e777d7e004#diff-bd6978b546f7bb2e79fe4e8ea80f12a7): this is where fabrci8-ui queries the fabric8-toggles-service to display (or not) the menu. This is required only for menu (ie: routing) main feature.
 
+### My feature is a component I want to hide/show
+> WIP
+
+* In admin ui, add your new feature with a `featureName` (here `Test`), associate a `enableByLevel` strategy, enter the `level` parameter (`internal`, `experimental`, `beta`, `released`). If this level (for ex: experimental) is below your user-consent level (for ex: beta), you won't see the component. 
+* In your page or component template:
+```
+<f8-feature-toggle featureName="Test">
+YOUR HTML
+</f8-feature-toggle>
+```
+* In your Module, import `FeatureFlagModule`:
+```
+@NgModule({
+  imports: [CommonModule, FormsModule, RouterModule, MomentModule, FeatureFlagModule ],
+  declarations: [EnvironmentWidgetComponent],
+  exports: [EnvironmentWidgetComponent]
+})
+export class EnvironmentWidgetModule { }
+```
+
+> NOTE: the component is hidden but still initializaed.
+
+### My feature is a component I want to dynamically load
+> TODO
