@@ -45,8 +45,7 @@ Take the new launchpad wizard as an example:
 * [add your feature to the context](https://github.com/fabric8-ui/fabric8-ui/commit/b7a519c884829acc24b5c890608516e777d7e004#diff-bd6978b546f7bb2e79fe4e8ea80f12a7): this is where fabrci8-ui queries the fabric8-toggles-service to display (or not) the menu. This is required only for menu (ie: routing) main feature.
 
 ### My feature is a component I want to hide/show
-> WIP
-
+For example, let's hide `EnvironmentWidgetComponent`.
 * In admin ui, add your new feature with a `featureName` (here `Test`), associate a `enableByLevel` strategy, enter the `level` parameter (`internal`, `experimental`, `beta`, `released`). If this level (for ex: experimental) is below your user-consent level (for ex: beta), you won't see the component. 
 * In your page or component template:
 ```
