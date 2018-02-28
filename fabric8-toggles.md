@@ -8,7 +8,7 @@ Feature toggles decouple deployment of code from release of new features. For mo
 ## Where is the code for the service?
 The fabric8 feature toggles is based on [unleash](https://github.com/Unleash/unleash) upstream open source project. 
 * [fabric8-toggles](https://github.com/fabric8-services/fabric8-toggles) is where the server and its DB run.
-* [fabric8-toggles-service)[https://github.com/fabric8-services/fabric8-toggles-service] is the service used by fabric8-ui to turn on/off and roll out features.
+* [fabric8-toggles-service](https://github.com/fabric8-services/fabric8-toggles-service) is the service used by fabric8-ui to turn on/off and roll out features.
 * [fabric8-ui in feature-flag module]() is where the angular components and services for toggles are.
 
 ## Admin console
@@ -25,6 +25,21 @@ Search for `Sign out` in the admin console. You will be logged out of fabric8-to
 
 ## Usage
 Which use case fits you?
-### feature is a module accessible by routing
-By exemple,
+### My feature is a module accessible by routing
+Take the new launchpad wizard as an example:
+* [routing file](https://github.com/fabric8-ui/fabric8-ui/commit/b7a519c884829acc24b5c890608516e777d7e004#diff-959f71d9b4ce6d41e637aaf363c42a18): add `FeatureFlagResolver`(responsible to query the `fabric8-toggles-service`, also specify the name of your feature in `featureName`. Here `AppLauncher` should exactly match the feature name (ie: this is the external key between fabric8-ui and fabric8-toggles) defined in fabric8-toggles admin UI.
+```
+  {
+    path: '_applauncher',
+    resolve: {
+      featureFlagConfig: FeatureFlagResolver
+    },
+    loadChildren: './app-launcher/app-launcher.module#AppLauncherModule',
+    data: {
+      title: 'App Launcher',
+      featureName: 'AppLauncher'
+    }
+  },
+```
+* [add your feature to the context](https://github.com/fabric8-ui/fabric8-ui/commit/b7a519c884829acc24b5c890608516e777d7e004#diff-bd6978b546f7bb2e79fe4e8ea80f12a7): this is where fabrci8-ui queries the fabric8-toggles-service to display (or not) the menu. This is required only for menu (ie: routing) main feature.
 
