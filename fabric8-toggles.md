@@ -96,16 +96,16 @@ export class AnalyzeOverviewModule {
 Because we use Feature-flag, we've also added `FeatureFlagModule` in the imports of the module.
 > Note: For more information on `entryComponents` read angular docs on [entryComponents](https://angular.io/guide/entry-components) and [dynamic component load](https://angular.io/guide/dynamic-component-loader).
 
-* Tell fabric8-ui which feature match which component. In `src/app/feature-flag.mapping.ts`, add a `case`:
+* Tell fabric8-ui which feature match which component. In `src/app/feature-flag.mapping.ts`, add a `case` in `convertFeatureNameToComponent` method:
 ```
-export function convertFeatureNameToComponent(name: string): Type<any> {
-  switch (name) {
-    case 'Test': {
-      return EnvironmentWidgetComponent;
-    }
-    default: {
-      return null;
+  convertFeatureNameToComponent(name: string): Type<any> {
+    switch (name) {
+      case 'Test': {
+        return EnvironmentWidgetComponent;
+      }
+      default: {
+        return null;
+      }
     }
   }
-}
 ```
