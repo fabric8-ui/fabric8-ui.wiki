@@ -46,7 +46,7 @@ Take the new launchpad wizard as an example:
 
 ### My feature is a component I want to hide/show
 For example, let's hide `EnvironmentWidgetComponent`.
-* In admin ui, add your new feature with a `featureName` (here `Test`), associate a `enableByLevel` strategy, enter the `level` parameter (`internal`, `experimental`, `beta`, `released`). If this level (for ex: experimental) is below your user-consent level (for ex: beta), you won't see the component. 
+* In unleash admin ui, add your new feature with a `featureName` (here `Test`), associate a `enableByLevel` strategy, enter the `level` parameter (`internal`, `experimental`, `beta`, `released`). If this level (for ex: experimental) is below your user-consent level (for ex: beta), you won't see the component. 
 * In your page or component template:
 ```
 <f8-feature-toggle featureName="Test">
@@ -66,4 +66,44 @@ export class EnvironmentWidgetModule { }
 > NOTE: the component is hidden but still initializaed.
 
 ### My feature is a component I want to dynamically load
-> TODO
+For example, let's dynamically load `EnvironmentWidgetComponent` to carry-on with the same example. but now we don't want to just hide the component, we want to make sure the component code is not loaded at all (this could be useful if for some reasons the component code ma cause runtime failure).
+* In unleash admin ui, add your new feature with a `featureName` (here `Test`), associate a `enableByLevel` strategy, enter the `level` parameter (`internal`, `experimental`, `beta`, `released`). If this level (for ex: experimental) is below your user-consent level (for ex: beta), you won't see the component. 
+* In `analyze-overview.component.html` template, replace `<fabric8-environment-widget />` by `<f8-feature-toggle-loader featureName="Test"></f8-feature-toggle-loader>` where `Test` is the name of the feature. Choose an meaningful name like: `env.widget`. For test purpose here we reuse `Test`.
+* In the module associated to your dynamically loaded component add an `entryComponents`. For ex, in `analyze-overview.module.ts`:
+```
+@NgModule({
+  imports: [
+    CommonModule,
+    AnalyzeOverviewRoutingModule,
+    FeatureFlagModule,
+    FormsModule,
+    EditSpaceDescriptionWidgetModule,
+    AnalyticalReportWidgetModule,
+    CreateWorkItemWidgetModule,
+    AddCodebaseWidgetModule,
+    PipelinesWidgetModule,
+    EnvironmentWidgetModule,
+    ForgeWizardModule,
+    ModalModule.forRoot()
+  ],
+  declarations: [AnalyzeOverviewComponent],
+  entryComponents: [EnvironmentWidgetComponent]
+})
+export class AnalyzeOverviewModule {
+  constructor(http: Http) { }
+}
+```
+> Note: we also added `FeatureFlagModule` in the imports of the module.
+* Tell fabric8-ui which feature match which component. In `src/app/feature-flag.mapping.ts`, add a `case`:
+```
+export function convertFeatureNameToComponent(name: string): Type<any> {
+  switch (name) {
+    case 'Test': {
+      return EnvironmentWidgetComponent;
+    }
+    default: {
+      return null;
+    }
+  }
+}
+```
