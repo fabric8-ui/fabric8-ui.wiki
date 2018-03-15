@@ -18,7 +18,8 @@ Admin consoles are available here:
 ### How to login to prod-preview?
 To login to toggles admin console, we use GitHub authentication and we provide some authorisation checking that your user is part of some organisation.
 * You will be prompted to authenticate though GH.
-* If not yet part of the organisation, contact some admins in mattermost #fabric8-platform and ask them to add you. you will need to be an internal user to be granted access. Once granted, try again.
+* If not yet part of the [RHDT organisation](https://github.com/rhdt-dev), please open a house keeping issues (under VPN)
+* If you're already part of the [RHDT organisation](https://github.com/rhdt-dev) but not a member of either [prod-preview](https://github.com/orgs/rhdt-dev/teams/toggles-admin-preprod/members) or [prod team](https://github.com/orgs/rhdt-dev/teams/toggles-admin-prod/members), contact some admins in mattermost #fabric8-platform and ask them to add you. you will need to be an internal user to be granted access. Once granted, try again.
 
 ### How lo logout?
 Search for `Sign out` in the admin console. You will be logged out of fabric8-toggles admin ui but not logged out of GH. If you want to login with a different GH account, logout of GH.
