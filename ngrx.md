@@ -47,7 +47,9 @@ TODO @sudipto Do you want to add more here?
 # HOW we want to implement it
 
 ## Use cases in Planner
-TODO Sudipto
+TODO @Sudipta
+* how to handles progressive migration to store for components?
+* do we want all components using store? we'll have dumb component vs smart compnent. but even there, in planne r code i notice the split between `components` folder and `components_ngrx`
 
 ## Use cases in Platform
 
