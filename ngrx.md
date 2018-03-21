@@ -39,7 +39,7 @@ Common pitfalls:
 
 Although, `ngrx` will not solve all the problems (after all stores are streams themselves, we'll still use RXJS), it will certainly:
 * alleviate the issue with multiple http calls by providing a cached store that components could query upon without a need to trigger an http call. 
-* help debugging the application. TODO @sudipto do you know more on [ngrx/store-devtools](https://github.com/fabric8-ui/fabric8-planner/blob/master/package.json#L88) and how to use it?
+* help debugging the application. TODO @sudipto do you know more on [ngrx/store-devtools](https://github.com/fabric8-ui/fabric8-planner/blob/master/package.json#L88) and how to use time traveling debugging etc..?
 * Besides, a refactor will certainly help get rid of dead code and simplify the code.
 
 TODO @sudipto Do you want to add more here?
@@ -47,18 +47,28 @@ TODO @sudipto Do you want to add more here?
 # HOW we want to implement it
 
 ## Use cases in Planner
+TODO Sudipto
 
 ## Use cases in Platform
+
+TODO @Corinne: take context / space / user as starting point
+
+> Projecting data: While building out your @ngrx/store application, many of your components will require slices of state output from multiple reducers. This is where you can combine streams with RXJS operators.
+
 ## How to offer it as a platform
-#### Configuring Store Actions
-#### Reducers structure
-#### Projecting data
-While building out your @ngrx/store application, many of your components will require slices of state output from multiple reducers. 
-This is where you can combine streams with RXJS operators.
 
-#### Side effects
+TODO @Sudipto + @Corinne
 
-#### Smart / Dumb or Which component is responsible to dispatch enet
-**Smart**, or **Container** components should be your root level, routable components. These components generally have direct access to store or a derivative. Smart components handle view events and the dispatching of actions, whether through a service or directly. Smart components also handle the logic behind events emitted up from child components within the same view.
+## Step by step guide
+#### Step1: Create your State
+todo 
+#### Step2: Define your Actions
+#### Step3: Create your reducer
+#### Step4: Inject store (and reducer) in your ngModule
+#### Step5: Inject store into your smart components
+#### Step6: Smart components read data from the store
+#### Step7: Smart components dispatch an event to the store
+#### Step8: Side effects to handle async 
+Because the world is not pure, your app is not only managing a local store...
+#### Note on error handling
 
-**Dumb**, or **Child** components are generally for presentation only, relying exclusively on @Input parameters, acting on the received data in an appropriate manner. When relevant events occur in dumb components, they are emitted up to be handled by a parent smart component. Dumb components will make up the majority of your application, as they should be small, focused, and reusable.
