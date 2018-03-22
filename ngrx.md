@@ -58,7 +58,7 @@ Another reason doing this way was, we wanted to reduce the size of data that wil
 
 * Do we re-write all the components? 
 
-No. Components with a direct relationship with services should be considered first.
+  No. Components with a direct relationship with services should be considered first.
 
 
 ## Use cases in Platform
