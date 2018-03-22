@@ -39,7 +39,7 @@ Common pitfalls:
 
 Although, `ngrx` will not solve all the problems (after all stores are streams themselves, we'll still use RXJS), it will certainly:
 * alleviate the issue with multiple http calls by providing a cached store that components could query upon without a need to trigger an http call. 
-* help debugging the application. TODO @sudipto do you know more on [ngrx/store-devtools](https://github.com/fabric8-ui/fabric8-planner/blob/master/package.json#L88) and how to use time traveling debugging etc..?
+* help debugging the application using [ngrx/store-devtools](https://github.com/ngrx/platform/blob/master/docs/store-devtools) and [Redux Devtools Extension](http://extension.remotedev.io/) in debug mode. One can track the store objects, actions and mutations. One can also go back to a previous state to see the changes in the application up to a certain defined point.
 * Besides, a refactor will certainly help get rid of dead code and simplify the code.
 
 TODO @sudipto Do you want to add more here?
