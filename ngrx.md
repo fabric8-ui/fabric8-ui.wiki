@@ -1,4 +1,4 @@
-The discussion about introducing a redux store in our architecture has been raised several time. For good reasons. The [Epic: UI performance](https://github.com/openshiftio/openshift.io/issues/2500) tracks the different issues on that matter. In an Angular application, most problems comes from how you implement the service layer (ie: the data layer) which is really the functional heart of the application. 
+The discussion is about introducing a redux store in our architecture has been raised several time. For good reasons. The [Epic: UI performance](https://github.com/openshiftio/openshift.io/issues/2500) tracks the different issues on that matter. In an Angular application, most problems comes from how you implement the service layer (ie: the data layer) which is really the functional heart of the application. 
 
 Originated in the React world, based on the Flux design pattern, Redux is made available to angular application via several libraries: for the most popular [ngrx](https://github.com/ngrx/store) (ngrx/store, ngrx/effects...) or others like [angular2-redux](https://github.com/InfomediaLtd/angular2-redux) or [mobx-angular](https://github.com/mobxjs/mobx-angular).
  
@@ -9,7 +9,7 @@ Before we dive into the nuts and bolts of what makes ngrx work, let's first take
 Redux is simple. Based on Flux design pattern, it really has 3 core concept: store, action, reducers.
 See the [core concepts summarised](https://redux.js.org/introduction/core-concepts).
 
-> In a nutshell: **State** is represented by plain JS objects without setter (every time you update a new object, you build a new object and dispatch it). Changes are represented by **actions** that you dispatch. to ink both actions and state you use **reducers**. Reducers are pure functions which takes an initial state and accumulates state on each action.
+> In a nutshell: **State** is represented by plain JS objects without setter (every time you update a new object, you build a new object and dispatch it). Changes are represented by **actions** that you dispatch. to ink both actions and state you use **reducers**. Reducers are pure functions which take an initial state and mutate state on each action.
 
 ## Ngrx: Redux for RxJS
 Redux store is a combination of the Command and the Observable patterns. What we do with the store is, we send it a command object known as an action. With that pattern, the component which triggers the change is decoupled from the component which consumes the change. The consuming components have subscribed themselves to the store(similar to RxJs Observable).
