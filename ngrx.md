@@ -39,7 +39,10 @@ Common pitfalls:
 
 Although, `ngrx` will not solve all the problems (after all stores are streams themselves, we'll still use RXJS), it will certainly:
 * alleviate the issue with multiple http calls by providing a cached store that components could query upon without a need to trigger an http call. 
-* help debugging the application using [ngrx/store-devtools](https://github.com/ngrx/platform/blob/master/docs/store-devtools) and [Redux Devtools Extension](http://extension.remotedev.io/) in debug mode. One can track the store objects, actions and mutations. One can also go back to a previous state to see the changes in the application up to a certain defined point.
+* help debugging the application using [ngrx/store-devtools](https://github.com/ngrx/platform/blob/master/docs/store-devtools) and [Redux Devtools Extension](http://extension.remotedev.io/) in debug mode. One can track the store objects, actions, and mutations. One can also go back to a previous state to see the changes in the application up to a certain defined point.
+* help to find the bugs because of it's one directional flow of events and data.
+* reduce the number of complex logic to deal with data in the components, thus components become easy to write and test. 
+* ease up the implementation of socket or SSE based architecture for the live updates.
 * Besides, a refactor will certainly help get rid of dead code and simplify the code.
 
 TODO @sudipto Do you want to add more here?
