@@ -47,29 +47,50 @@ Although, `ngrx` will not solve all the problems (after all stores are streams t
 
 # HOW we want to implement it
 
-## Use cases in Planner
-TODO @Sudipta
-* how to handles progressive migration to store for components?
-* do we want all components using store? we'll have dumb component vs smart component. but even there, in planner code i notice the split between `components` folder and `components_ngrx`
-  
-  * As it was a huge refactor for the planner, we created a separate path and was slowly migrating components from ```components``` to ```componets_ngrx```. We had our regular feature updates and bug fixing going on in ```components``` directory, and the team working on ngrx were porting those updates to the components in ```components_ngrx``` along with migrating new components in there. Thus we managed to drop a lot of dead code in ```components_ngrx```. This way you also have a reference handy from the non-ngrx old components all the time. 
+## How it was implemented in Planner
+* how to handle progressive migration to store for components? do we want all components using store? 
+
+As it was a huge refactor for the planner, we created a separate path and was slowly migrating components from ```components``` to ```componets_ngrx```. We had our regular feature updates and bug fixing going on in ```components``` directory, and the team working on ngrx were porting those updates to the components in ```components_ngrx``` along with migrating new components in there. Thus we managed to drop a lot of dead code in ```components_ngrx```. This way you also have a reference handy from the non-ngrx old components all the time. 
 The goal is to remove ```components``` directory entirely once we make sure that we ported everything successfully.
 Another reason doing this way was, we wanted to reduce the size of data that will be stored in the state object. Thus we had new models and mappers, which map the service model to UI model and vice versa. 
 
 * Do we re-write all the components? 
 
-  No. Components with a direct relationship with services should be considered first.
-
-
-## Use cases in Platform
-
-TODO @Corinne: take context / space / user as starting point
-
-> Projecting data: While building out your @ngrx/store application, many of your components will require slices of state output from multiple reducers. This is where you can combine streams with RXJS operators.
+No. Components with a direct relationship with services should be considered first.
 
 ## How to offer it as a platform
 
-TODO @Sudipto + @Corinne
+We need to agree on a model structure for the central store.
+See Sudipta [quick drawing](https://www.dropbox.com/s/gstb9d07z7k8017/Screenshot%202018-03-26%2011.37.35.png?dl=0)
+
+Here is a proposal:
+```
+{
+  fabric8-ui: {
+    userContext: {
+      loggedInUser: {}
+      feature-flag: {},
+      menu: {}
+    }
+    spaceContext: {
+      currentEntity: { /* visited user*/},
+      currentSpace: {},
+      recentSpaces: []
+    }
+  },
+  fabric8-planner: {
+    listPage: {},
+    detailPage: {} 
+  }
+}
+```
+
+To "share" a store, the smart component needs to watch it (with correct path), the action with the correct payload need to be shared too.
+
+## Use cases in Platform
+
+One example of implementation for the flow: create a new space from wizard.
+See [ngrx branch](https://github.com/corinnekrych/fabric8-ui/tree/ngrx).
 
 ## Step by step guide
 #### Step1: Create your State
