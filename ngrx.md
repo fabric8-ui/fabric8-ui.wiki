@@ -219,3 +219,4 @@ Because the world is not pure, your app is not only managing a local store...
 ```
 #### Note on error handling
 
+TODO
