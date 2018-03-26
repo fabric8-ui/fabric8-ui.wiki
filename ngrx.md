@@ -97,7 +97,7 @@ One example of implementation for the flow: create a new space from wizard.
 See [ngrx branch](https://github.com/corinnekrych/fabric8-ui/tree/ngrx).
 
 ## Step by step guide
-Extracted from [Sudipta's excellent presentation](https://docs.google.com/presentation/d/1DJnvKyMcKaSUFt12U6TxuD7l9BkZhoPRH_INrKIpU_U/edit#slide=id.g2f6e3f398f_0_0\) , let's take an example implementing Planner List view.
+Extracted from [Sudipata's ngrx presentation](https://docs.google.com/presentation/d/1DJnvKyMcKaSUFt12U6TxuD7l9BkZhoPRH_INrKIpU_U/edit#slide=id.g2f6e3f398f_0_71) , let's take an example implementing Planner List view.
 #### Step 1: 
 * Create your State
 * Define your Actions
