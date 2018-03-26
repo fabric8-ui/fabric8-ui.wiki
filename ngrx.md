@@ -98,10 +98,54 @@ See [ngrx branch](https://github.com/corinnekrych/fabric8-ui/tree/ngrx).
 
 ## Step by step guide
 Extracted from [Sudipata's ngrx presentation](https://docs.google.com/presentation/d/1DJnvKyMcKaSUFt12U6TxuD7l9BkZhoPRH_INrKIpU_U/edit#slide=id.g2f6e3f398f_0_71) , let's take an example implementing Planner List view.
-#### Step 1: 
-* Create your State
+#### Step 1: boiler plate
+* Create your State + initialState
+```
+export interface IterationUIState {
+  modalLoading: boolean;
+  error: string;
+  success: string;
+}
+
+export const initialUIState: IterationUIState = {
+  modalLoading: false,
+  error: '',
+  success: ''
+}
+```
 * Define your Actions
-* Create your reducer
+in `iteration.actions.ts`
+```
+export class GetSuccess implements Action {
+  payload : IterationUI[];
+  constructor(payload: IterationUI[]){
+    this.payload = payload;
+  };
+  readonly type = GET_SUCCESS;
+}
+```
+* Create your reducer:
+```
+export const iterationUiReducer: ActionReducer<IterationUIState> =
+  ( s = initialUIState, action: Action) => {
+    const state = cloneDeep(s);
+    switch( action.type ) {
+      case IterationActions.UPDATE_SUCCESS:
+      case IterationActions.ADD_SUCCESS:
+        state.error = '';
+        state.modalLoading = false;
+        return state;
+
+      case IterationActions.UPDATE:
+      case IterationActions.ADD:
+        state.error = '';
+        state.modalLoading = true;
+        return state;
+
+...
+    }
+  }
+```
 #### Step 2: Inject store (and reducer) in your ngModule
 in `planner-list.module.ts`
 ```
