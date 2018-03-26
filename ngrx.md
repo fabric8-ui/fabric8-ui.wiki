@@ -16,7 +16,7 @@ Redux store is a combination of the Command and the Observable patterns. What we
 
 A picture is worth a thousand words:
 
-[[https://github.com/fabric8-ui/fabric8-ui/blob/master/design/ngrx_effect.png]]
+[[https://github.com/fabric8-ui/fabric8-ui/blob/master/design/ngrx_effects.png]]
 
 # WHY we want to use it
 
