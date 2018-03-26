@@ -14,7 +14,9 @@ See the [core concepts summarised](https://redux.js.org/introduction/core-concep
 ## Ngrx: Redux for RxJS
 Redux store is a combination of the Command and the Observable patterns. What we do with the store is, we send it a command object known as an action. With that pattern, the component which triggers the change is decoupled from the component which consumes the change. The consuming components have subscribed themselves to the store(similar to RxJs Observable).
 
-TODO: more on effect/middleware
+A picture is worth a thousand words:
+
+[[https://github.com/fabric8-ui/fabric8-ui/blob/master/design/ngrx_effect.png]]
 
 # WHY we want to use it
 
@@ -61,7 +63,9 @@ No. Components with a direct relationship with services should be considered fir
 ## How to offer it as a platform
 
 We need to agree on a model structure for the central store.
-See Sudipta [quick drawing](https://www.dropbox.com/s/gstb9d07z7k8017/Screenshot%202018-03-26%2011.37.35.png?dl=0)
+See Sudipta quick drawing:
+
+[[https://github.com/fabric8-ui/fabric8-ui/blob/master/design/ngrx_store.jpg]]
 
 Here is a proposal:
 ```
@@ -93,15 +97,81 @@ One example of implementation for the flow: create a new space from wizard.
 See [ngrx branch](https://github.com/corinnekrych/fabric8-ui/tree/ngrx).
 
 ## Step by step guide
-#### Step1: Create your State
-todo 
-#### Step2: Define your Actions
-#### Step3: Create your reducer
-#### Step4: Inject store (and reducer) in your ngModule
-#### Step5: Inject store into your smart components
-#### Step6: Smart components read data from the store
-#### Step7: Smart components dispatch an event to the store
-#### Step8: Side effects to handle async 
+Extracted from [Sudipta's excellent presentation](https://docs.google.com/presentation/d/1DJnvKyMcKaSUFt12U6TxuD7l9BkZhoPRH_INrKIpU_U/edit#slide=id.g2f6e3f398f_0_0\), let's take an example implementing Planner List view.
+#### Step 1: 
+* Create your State
+* Define your Actions
+* Create your reducer
+#### Step 2: Inject store (and reducer) in your ngModule
+in `planner-list.module.ts`
+```
+import { StoreModule } from '@ngrx/store';
+@NgModule({
+   imports: [
+      ...,
+      StoreModule.forFeature('listPage', {
+	  ...,
+         iterations: iterationReducer,
+      }, {
+      initialState: {
+	  ...,
+         iterations:[],
+      }
+  })
+]
+```
+#### Step 3: Inject store into your smart components
+in `iteration-panel.component.ts`
+```
+import { Store } from '@ngrx/store';
+private iterations: IterationUI[] = []; 
+private iterationCount: number = 0;
+constructor(
+   ...,
+   private store: Store<AppState>
+) {}
+```
+#### Step 4: Smart components read data from the store
+still in `iteration-panel.component.ts`, this is where we subscribe to the store:
+```
+ngOnInit(): void {
+   this.store
+     .select('listPage')
+     .select('iterations')
+     .subscribe((iterations) => {
+       this.iterations = iterations;
+       this.iterationCount = this.iterations.length;
+     })
+ }
+```
+#### Step 5: Smart components dispatch an event to the store
+in `planer-panel.component.ts` the parent component of `iteration-panel.component.ts`, we'll trigger the dispatch to fetch the list of iteration:
+
+```
+import { Store } from '@ngrx/store';
+
+constructor(
+   ...,
+   private store: Store<AppState>
+) {}
+
+ngOnInit(): void {
+   this.store.dispatch(new IterationActions.Get());
+   ...
+}
+```
+#### Step 6: Side effects to handle async 
 Because the world is not pure, your app is not only managing a local store...
+```
+@Effect() getIterations$: Observable<Action> = this.actions$
+   .ofType(IterationActions.GET)
+   .switchMap(action => {
+     return this.iterationService.getIterations()
+          .map(iterations =>
+             (new IterationActions.GetSuccess(iterations)))
+          .catch(() =>
+             Observable.of(new IterationActions.GetError()))
+   });
+```
 #### Note on error handling
 
