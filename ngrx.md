@@ -71,17 +71,13 @@ Here is a proposal:
 ```
 {
   fabric8-ui: {
-    userContext: {
-      loggedInUser: {}
-      feature-flag: {},
-      menu: {}
-    }
-    spaceContext: {
-      currentEntity: { /* visited user*/},
-      currentSpace: {},
-      recentSpaces: []
-    }
-  },
+    loggedInUser: {}
+    feature-flag: {},
+    menu: {}
+    currentEntity: { /* visited user*/},
+    currentSpace: {},
+    recentSpaces: []
+   },
   fabric8-planner: {
     listPage: {},
     detailPage: {} 
