@@ -109,6 +109,20 @@ npm install
 ```
 find node_modules -maxdepth 1 -type l -ls
 ```
+### How to work around net::ERR_CONTENT_LENGTH_MISMATCH
+Fabric8-ui adds an alternative dev server which increases the keepAliveTimeout to prevent errors with serving very large dev JS files that take longer than 5 seconds resulting in the following error:
+
+```
+http://localhost:3000/vendor.bundle.js net::ERR_CONTENT_LENGTH_MISMATCH
+```
+
+Use the following command to run the dev server:
+
+```
+npm run server:dev2
+```
+
+The timeout is increased by default from 5 seconds to 10 seconds and can further controlled via argument in package.json script or in devserver.js.
 
 ### How to run local fabric8-ui with local wit
 
