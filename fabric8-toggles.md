@@ -26,6 +26,18 @@ Search for `Sign out` in the admin console. You will be logged out of fabric8-to
 
 ## Usage
 Which use case fits you?
+### "Component" feature vs "routing" feature
+You can define a route feature when your feature is available by a angular route. It defined a feature for the whole UI page. Routing features are dynamic loaded as per angular dynamic routing.
+You can have finer-grained features called component features. You can group component features under a main UI page. To "group" feature use the naming convention `MenuFeature.ComponentFeature`.
+
+For example in `Analyze` main page, we want to define 2 component features `Analyze.newHomeDashboard` and `Analyze.newSpaceDashboard`.
+
+[[https://github.com/fabric8-ui/fabric8-ui/blob/master/design/ff-grouped-admin-ui.png]]
+
+will be displayed as:
+
+[[https://github.com/fabric8-ui/fabric8-ui/blob/master/design/ff-grouped.png]]
+
 ### My feature is a module accessible by routing
 Take the new launchpad wizard as an example:
 * In admin ui, add your new feature with a `featureName` (here `AppLauncher`), associate a `enableByLevel` strategy, enter the `level` parameter (`internal`, `experimental`, `beta`, `released`).
@@ -51,7 +63,9 @@ For example, let's hide `EnvironmentWidgetComponent`.
 * In your page or component template:
 ```
 <f8-feature-toggle featureName="Test">
-YOUR HTML
+  <div user-level>
+    YOUR HTML
+  </div>
 </f8-feature-toggle>
 ```
 * In your Module, import `FeatureFlagModule`:
@@ -65,6 +79,22 @@ export class EnvironmentWidgetModule { }
 ```
 
 > NOTE: the component is hidden but still initializaed.
+
+### My feature is a refactored component I want to hide/show
+Similar to precedent section. You put the new code in the HTML element that content `user-level` and the old code in `default-level`.
+
+For example:
+
+```
+<f8-feature-toggle featureName="Analyze.newSpaceDashboard"
+  <div id="analyze-overview-dashboard" class="container-fluid analyze-overview-wrapper" user-level>
+  YOUR NEW HTML
+  </div>
+  <div id="" class="container-fluid analyze-overview-wrapper" default-level>
+  YOUR OLD HTML
+  </div>
+</f8-feature-toggle>
+```
 
 ### My feature is a component I want to dynamically load
 For example, let's dynamically load `EnvironmentWidgetComponent` to carry-on with the same example. but now we don't want to just hide the component, we want to make sure the component code is not loaded at all (this could be useful if for some reasons the component code ma cause runtime failure).
