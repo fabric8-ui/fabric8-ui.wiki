@@ -39,6 +39,8 @@ Atm we have 2 rollout strategies to use with `fabric8-toggles-service`:
 #### Enable by emails.
 `enableByEmails` is used for a work in progress feature. You can create a feature with the strategy `emableByEmails` and then list the different users' emails of the other developers you want to collaborate with on this WIP feature.
 
+For example, while working on `new dashboard` feature, Adam wanted to share the new dashboard only with a group of UI developers. Easy way is to used the `enableByEmails`. Once the feature is ready, Adam could removes the strategy `enableByEmails and replace it with a strategy `enableByLevel` with a level of `internal` to start with.
+
 [[https://github.com/fabric8-ui/fabric8-ui/blob/master/design/ff-enabledByEmails.png]]
 
 ### Prod-preview vs Prod
