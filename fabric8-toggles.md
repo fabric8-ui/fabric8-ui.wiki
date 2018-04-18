@@ -8,8 +8,8 @@ Feature toggles decouple deployment of code from release of new features. For mo
 ## Where is the code for the service?
 The fabric8 feature toggles is based on [unleash](https://github.com/Unleash/unleash) upstream open source project. 
 * [fabric8-toggles](https://github.com/fabric8-services/fabric8-toggles) is where the server and its DB run.
-* [fabric8-toggles-service](https://github.com/fabric8-services/fabric8-toggles-service) is the service used by fabric8-ui to turn on/off and roll out features.
-* [fabric8-ui in feature-flag module]() is where the angular components and services for toggles are.
+* [fabric8-toggles-service](https://github.com/fabric8-services/fabric8-toggles-service) is the service used by fabric8-ui to turn on/off and roll out features. `fabric8-ui` targets `fabric8-toggles-service`.
+* [fabric8-ui in feature-flag module](https://github.com/fabric8-ui/fabric8-ui/tree/master/src/app/feature-flag) is where the angular components and services for toggles are.
 
 ## Admin console
 Admin consoles are available here:
@@ -23,6 +23,26 @@ To login to toggles admin console, we use GitHub authentication and we provide s
 
 ### How lo logout?
 Search for `Sign out` in the admin console. You will be logged out of fabric8-toggles admin ui but not logged out of GH. If you want to login with a different GH account, logout of GH.
+
+### Feature and Strategies
+Atm we have 2 rollout strategies to use with `fabric8-toggles-service`:
+
+#### Enable by level
+`enableByLevel` is the most commonly used. It allows to tag a feature for a particular level. Feature flag level are: internal, experimental, beta, released.
+* Internal will only show it to accounts with an @redhat.com email. It will have a notification on the screen: "This feature is open to Red Hat users only. You can manage pre-production features on your profile page." (banner will be red).
+* Experimental will be "This feature is experimental. You can manage pre-production features on your profile page." (banner will be yellow).
+* Beta notification will be "This feature is in beta. You can manage pre-production features on your profile page." (banner will be green).
+* Released makes the feature default for everyone.
+
+> NOTE: anonymous use can see the `released` state.
+
+#### Enable by emails.
+`enableByEmails` is used for a work in progress feature. You can create a feature with the strategy `emableByEmails` and then list the different users' emails of the other developers you want to collaborate with on this WIP feature.
+
+[[https://github.com/fabric8-ui/fabric8-ui/blob/master/design/ff-enabledByEmails.png]]
+
+### Prod-preview vs Prod
+atm, we dont have any sync mechanism between the 2 instances. This is 2 separate DB.
 
 ## Usage
 Which use case fits you?
