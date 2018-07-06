@@ -4,9 +4,9 @@ Whenever we have unobfuscated CSS rules contributed by multiple independent comp
 
 Domains must be globally unique. Base the name on the component repository / codename. Example domains:
 
-* f8-analytics
-* f8-planner
-* f8-ui
+* `f8-analytics`
+* `f8-planner`
+* `f8-ui`
 
 When using SCSS or LESS, use the parent selector to simplify rule creation.
 
@@ -41,10 +41,10 @@ When using SCSS or LESS, use the parent selector to simplify rule creation.
 
 BEM uses fully qualified modifiers while patternfly does not; `pf-m-{modifier}`. We will follow patternfly and use modifiers in the form of `.is-{modifier}`. We can do this because:
 
-* Modifiers should only ever be applied to elements with a `block` or `element` class name. eg. `.f8-planner-list.is-expanded`
-* We should not be overriding styles of components we do not own. If a component wants to allow for different variants, then the component should supply API through input props accordingly. Consider the CSS of a component to be private.
+* Modifiers should only ever be applied to elements with a `block` or `element` class name. Never to tags. eg. `.f8-widgets-list.is-expanded`
+* We should not be overriding styles of other components from within a parent component. If a component wants to allow for different variants, then the component should supply API through input props accordingly. Consider the CSS of a component to be private.
 * Modifiers will typically only be used when creating generic reusable UI components. Not for layouts.
-* It makes debugging easier.
+* The brevity of the shorter syntax makes debugging class styles in web inspector easier.
 
 ```scss
 // Good
