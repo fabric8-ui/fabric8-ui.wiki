@@ -56,7 +56,6 @@ BEM uses fully qualified modifiers while patternfly does not; `pf-m-{modifier}`.
   }
 }
 ```
-
 ```html
 // Good
 <ul class="f8-widgets-list is-expanded">
@@ -76,6 +75,7 @@ BEM uses fully qualified modifiers while patternfly does not; `pf-m-{modifier}`.
 }
 ```
 ```html
+// Bad
 <ul class="is-expanded">
   <li class="is-active">...</li>
   ...
