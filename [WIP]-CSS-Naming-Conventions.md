@@ -15,6 +15,9 @@ When using SCSS or LESS, use the parent selector to simplify rule creation.
 .f8-planner-list {
 
   &__item {
+    &.is-modifier {
+      ...
+    }
     ...
   }
 
@@ -32,7 +35,11 @@ When using SCSS or LESS, use the parent selector to simplify rule creation.
   ...
 }
 
-.f8-planner-list_item {
+.f8-planner-list__item {
+  ...
+}
+
+.f8-planner-list__item--modifier {
   ...
 }
 ```
