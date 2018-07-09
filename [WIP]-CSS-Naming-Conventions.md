@@ -46,7 +46,7 @@ When using SCSS or LESS, use the parent selector to simplify rule creation.
 
 ### Modifiers
 
-BEM uses fully qualified modifiers while patternfly does not, but instead opts for a shorter syntax: `pf-m-{modifier}`. We will follow patternfly and use modifiers in the form of `.is-{modifier}`. We can do this because:
+BEM uses fully qualified modifiers while PatternFly does not, but instead opts for a shorter syntax: `pf-m-{modifier}`. We will follow PatternFly and use modifiers in the form of `.is-{modifier}`. We can do this because:
 
 * Modifiers should only ever be applied to elements with a `block` or `element` class name and never on tags. eg. `.f8-widgets-list.is-expanded`
 * We should not be overriding styles of other components from within a parent component. If a component wants to allow for different variants, then the component should supply API through input props accordingly. Consider the CSS of a component to be private.
@@ -100,5 +100,5 @@ Since rules are scoped to the component we can omit the `domain` from the CSS se
 A similar syntax provides consistency and understanding across all our CSS.
 
 ### References
-* [Patternfly Guidelines](http://www.patternfly.org/patternfly-next/guidelines/)
-* [UDX Guidelines](https://uxd.fabric8.io/code-guidelines/)
+* [PatternFly Guidelines](http://www.patternfly.org/patternfly-next/guidelines/)
+* [UXD Guidelines](https://uxd.fabric8.io/code-guidelines/)
